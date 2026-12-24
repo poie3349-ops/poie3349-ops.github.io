@@ -1,0 +1,114 @@
+/**
+ * 내토지 공인중개사 사무소 — 사이트 기본 정보 및 샘플 매물 데이터
+ * 명함 및 실제 사무소 정보를 반영했습니다. 아래 값만 수정하시면 홈페이지 전체가 자동으로 갱신됩니다.
+ */
+window.SITE_CONFIG = {
+  officeName: "내토지 공인중개사 사무소",
+  shortName: "내토지",
+  representative: "이종미",
+  representativeTitle: "대표 공인중개사 이종미",
+  specialty: "공장 · 토지 · 전원주택 · 상가",
+  // 명함 기준 실제 연락처 및 주소
+  mobile: "010-4495-8008",
+  mobileHref: "tel:010-4495-8008",
+  phone: "031-355-1125",
+  phoneHref: "tel:031-355-1125",
+  fax: "031-355-1808",
+  email: "weed72@naver.com",
+  emailHref: "mailto:weed72@naver.com",
+  address: "경기도 화성시 남양읍 신남로 53, 1층 4호",
+  website: "www.내토지.com",
+  hours: "평일 09:30 ~ 18:30 / 토요일·휴일 예약 상담 가능",
+  // 중개사무소 등록번호는 명함에 표기되어 있지 않아 확인 후 입력해 주세요.
+  registrationNumber: "등록번호 입력 필요",
+  naverMapUrl: "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%82%A8%EC%96%91%EC%9D%8D%20%EC%8B%A0%EB%82%A8%EB%A1%9C%2053",
+  kakaoMapUrl: "https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%82%A8%EC%96%91%EC%9D%8D%20%EC%8B%A0%EB%82%A8%EB%A1%9C%2053",
+};
+
+/**
+ * 실제 사무소 사진 갤러리
+ */
+window.OFFICE_PHOTOS = [
+  {
+    src: "images/office-building.jpg",
+    title: "사무소 건물 전경 · 넓은 주차 공간",
+    desc: "어울림 건물 1층 4호 (전면 주차 편리)",
+    orientation: "landscape",
+  },
+  {
+    src: "images/office-sign.jpg",
+    title: "내토지 공인중개사 사무소 정면",
+    desc: "화성시 남양읍 신남로 53 · 031-355-1125",
+    orientation: "landscape",
+  },
+  {
+    src: "images/office-meeting.jpg",
+    title: "고객 상담 테이블",
+    desc: "자격증 · 등록 현황 및 쾌적한 미팅 공간",
+    orientation: "portrait",
+  },
+  {
+    src: "images/office-desk.jpg",
+    title: "실무 상담 공간",
+    desc: "권리 분석 및 계약 서류 검토 공간",
+    orientation: "portrait",
+  },
+  {
+    src: "images/office-interior-map.jpg",
+    title: "화성 지역 대형 지도 구비",
+    desc: "입지·도로·산업단지 위치 즉석 확인",
+    orientation: "portrait",
+  },
+];
+
+/**
+ * 샘플 추천 매물 (실제 매물 정보로 교체하여 사용하세요)
+ * category 값: "공장·창고" | "토지" | "전원·대지"
+ */
+window.SAMPLE_LISTINGS = [
+  {
+    id: "sample-1",
+    category: "토지",
+    typeLabel: "대지 · 전원주택 부지",
+    title: "남향 완경사 전원주택 부지 (도로 접면)",
+    location: "화성시 남양읍 일대 (샘플)",
+    price: "가격 협의 (샘플)",
+    area: "약 495㎡ (150평)",
+    zoning: "계획관리지역",
+    road: "6m 포장도로 접",
+    direction: "남향",
+    image: "images/listing-1.jpg",
+    summary:
+      "탁 트인 조망과 넉넉한 일조량을 갖춘 샘플 토지 매물입니다. 기반시설(전기·상하수도) 및 인허가 가능 여부는 현장 답사를 통해 정확히 안내해 드립니다.",
+  },
+  {
+    id: "sample-2",
+    category: "공장·창고",
+    typeLabel: "공장 · 창고 · 근생 부지",
+    title: "2차선 도로변 공장 · 근린생활시설 가능 토지",
+    location: "화성시 남양읍 신남로 인근 (샘플)",
+    price: "가격 협의 (샘플)",
+    area: "약 990㎡ (300평)",
+    zoning: "계획관리 / 자연녹지",
+    road: "2차선 도로 접",
+    direction: "동남향",
+    image: "images/listing-2.jpg",
+    summary:
+      "화물 차량 진출입과 가시성이 우수한 도로변 샘플 부지입니다. 공장·창고·근린생활시설 등 용도에 맞춘 개발 타당성과 권리 관계를 꼼꼼히 검토해 드립니다.",
+  },
+  {
+    id: "sample-3",
+    category: "전원·대지",
+    typeLabel: "전원주택 · 토지 포함",
+    title: "넓은 마당을 품은 모던 전원주택 매매",
+    location: "화성시 인근 조용한 주택단지 (샘플)",
+    price: "가격 협의 (샘플)",
+    area: "대지 560㎡ / 건물 125㎡",
+    zoning: "계획관리지역",
+    road: "6m 단지 도로",
+    direction: "남서향",
+    image: "images/listing-3.jpg",
+    summary:
+      "자연과 어우러진 여유로운 마당이 돋보이는 샘플 전원주택입니다. 실제 거주 목적은 물론 주말주택·세컨하우스로도 검토하실 수 있습니다.",
+  },
+];

@@ -1,0 +1,383 @@
+/**
+ * 내토지 공인중개사 사무소 — Main Interactions
+ */
+(function () {
+  "use strict";
+
+  const config = window.SITE_CONFIG || {};
+  const listings = window.SAMPLE_LISTINGS || [];
+
+  // 1. Bind site config values into DOM
+  function applySiteConfig() {
+    document.querySelectorAll("[data-config]").forEach((el) => {
+      const key = el.getAttribute("data-config");
+      if (config[key]) {
+        el.textContent = config[key];
+      }
+    });
+
+    const linkBindings = [
+      ["phoneLink", config.phoneHref],
+      ["mobileLink", config.mobileHref],
+      ["emailLink", config.emailHref],
+      ["quickTelBtn", config.phoneHref],
+      ["quickMobileBtn", config.mobileHref],
+    ];
+    linkBindings.forEach(([id, href]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (href) {
+        el.setAttribute("href", href);
+      } else {
+        el.removeAttribute("href");
+      }
+    });
+
+    const naverBtn = document.getElementById("naverMapBtn");
+    const kakaoBtn = document.getElementById("kakaoMapBtn");
+    if (naverBtn && config.naverMapUrl && config.naverMapUrl !== "#") {
+      naverBtn.setAttribute("href", config.naverMapUrl);
+      naverBtn.setAttribute("target", "_blank");
+      naverBtn.setAttribute("rel", "noopener noreferrer");
+    }
+    if (kakaoBtn && config.kakaoMapUrl && config.kakaoMapUrl !== "#") {
+      kakaoBtn.setAttribute("href", config.kakaoMapUrl);
+      kakaoBtn.setAttribute("target", "_blank");
+      kakaoBtn.setAttribute("rel", "noopener noreferrer");
+    }
+
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+  }
+
+  // 1b. Render real office photo gallery & lightbox
+  function renderOfficeGallery() {
+    const photos = window.OFFICE_PHOTOS || [];
+    const topGrid = document.getElementById("galleryTopGrid");
+    const bottomGrid = document.getElementById("galleryBottomGrid");
+    if (!topGrid || !bottomGrid) return;
+
+    const toCard = (p, idx) => `
+      <figure class="gallery-card" tabindex="0" role="button" data-photo-idx="${idx}" aria-label="${escapeHtml(p.title)} 크게 보기">
+        <div class="gallery-thumb">
+          <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+        </div>
+        <figcaption>
+          <strong>${escapeHtml(p.title)}</strong>
+          <span>${escapeHtml(p.desc)}</span>
+        </figcaption>
+      </figure>
+    `;
+
+    topGrid.innerHTML = photos
+      .map((p, idx) => (p.orientation === "landscape" ? toCard(p, idx) : ""))
+      .join("");
+    bottomGrid.innerHTML = photos
+      .map((p, idx) => (p.orientation === "portrait" ? toCard(p, idx) : ""))
+      .join("");
+
+    document.querySelectorAll("[data-photo-idx]").forEach((card) => {
+      const open = () => {
+        const photo = photos[Number(card.getAttribute("data-photo-idx"))];
+        if (photo) openLightbox(photo.src, photo.title, photo.desc);
+      };
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+
+    const cardPreview = document.getElementById("businessCardPreview");
+    if (cardPreview) {
+      const openCard = () =>
+        openLightbox(
+          "images/business-card.jpg",
+          "내토지 공인중개사 사무소 명함",
+          "대표 이종미 · H.P 010-4495-8008 · TEL 031-355-1125 · FAX 031-355-1808"
+        );
+      cardPreview.addEventListener("click", openCard);
+      cardPreview.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCard();
+        }
+      });
+    }
+  }
+
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  function openLightbox(src, title, desc) {
+    if (!lightboxModal) return;
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightboxImg").alt = title;
+    document.getElementById("lightboxTitle").textContent = title;
+    document.getElementById("lightboxDesc").textContent = desc || "";
+    lightboxModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    lightboxCloseBtn?.focus();
+  }
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  lightboxCloseBtn?.addEventListener("click", closeLightbox);
+  lightboxModal?.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightboxModal?.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
+
+  // 2. Sticky header shadow
+  const header = document.getElementById("siteHeader");
+  function handleScroll() {
+    if (!header) return;
+    header.classList.toggle("scrolled", window.scrollY > 20);
+  }
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  handleScroll();
+
+  // 3. Mobile menu toggle
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.classList.toggle("open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 4. Render listing cards & category filter
+  const listingsGrid = document.getElementById("listingsGrid");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+
+  function renderListings(category = "전체") {
+    if (!listingsGrid) return;
+    const items =
+      category === "전체"
+        ? listings
+        : listings.filter((item) => item.category === category);
+
+    if (items.length === 0) {
+      listingsGrid.innerHTML =
+        '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 40px 0;">해당 조건의 등록된 매물이 없습니다.</p>';
+      return;
+    }
+
+    listingsGrid.innerHTML = items
+      .map(
+        (item) => `
+      <article class="listing-card" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.title)} 상세 보기">
+        <div class="listing-thumb">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+          <div class="listing-badges">
+            <span class="badge badge-primary">${escapeHtml(item.category)}</span>
+            <span class="badge badge-sample">샘플</span>
+          </div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-location">${escapeHtml(item.location)}</div>
+          <h3 class="listing-title">${escapeHtml(item.title)}</h3>
+          <div class="listing-price">${escapeHtml(item.price)}</div>
+          <div class="listing-specs">
+            <div>면적<strong>${escapeHtml(item.area)}</strong></div>
+            <div>용도<strong>${escapeHtml(item.zoning)}</strong></div>
+            <div>도로<strong>${escapeHtml(item.road)}</strong></div>
+            <div>방향<strong>${escapeHtml(item.direction)}</strong></div>
+          </div>
+          <div class="listing-footer">
+            <span>상세 정보 보기</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </div>
+      </article>
+    `
+      )
+      .join("");
+
+    listingsGrid.querySelectorAll(".listing-card").forEach((card) => {
+      const open = () => openListingModal(card.getAttribute("data-id"));
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderListings(btn.getAttribute("data-filter") || "전체");
+    });
+  });
+
+  // 5. Listing detail modal
+  const modalBackdrop = document.getElementById("listingModal");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  const modalInquireBtn = document.getElementById("modalInquireBtn");
+  let activeListing = null;
+
+  function openListingModal(id) {
+    const item = listings.find((entry) => entry.id === id);
+    if (!item || !modalBackdrop) return;
+    activeListing = item;
+
+    document.getElementById("modalImg").src = item.image;
+    document.getElementById("modalImg").alt = item.title;
+    document.getElementById("modalCategory").textContent = item.category;
+    document.getElementById("modalTitle").textContent = item.title;
+    document.getElementById("modalPrice").textContent = item.price;
+    document.getElementById("modalLocation").textContent = item.location;
+    document.getElementById("modalType").textContent = item.typeLabel;
+    document.getElementById("modalArea").textContent = item.area;
+    document.getElementById("modalZoning").textContent = item.zoning;
+    document.getElementById("modalRoad").textContent = item.road;
+    document.getElementById("modalDirection").textContent = item.direction;
+    document.getElementById("modalDesc").textContent = item.summary;
+
+    modalBackdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    modalCloseBtn?.focus();
+  }
+
+  function closeListingModal() {
+    if (!modalBackdrop) return;
+    modalBackdrop.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  modalCloseBtn?.addEventListener("click", closeListingModal);
+  modalBackdrop?.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeListingModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modalBackdrop?.classList.contains("open")) {
+      closeListingModal();
+    }
+  });
+
+  modalInquireBtn?.addEventListener("click", () => {
+    if (!activeListing) return;
+    const typeField = document.getElementById("consultType");
+    const targetField = document.getElementById("consultTarget");
+    const msgField = document.getElementById("consultMessage");
+    if (typeField) typeField.value = "매물 문의";
+    if (targetField) targetField.value = activeListing.title;
+    if (msgField && !msgField.value.trim()) {
+      msgField.value = `"${activeListing.title}" 매물의 상세 조건과 현장 답사 가능 일정을 문의드립니다.`;
+    }
+    closeListingModal();
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => document.getElementById("consultName")?.focus(), 450);
+  });
+
+  // 6. Consultation form handling
+  const consultForm = document.getElementById("consultForm");
+  if (consultForm) {
+    consultForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("consultName").value.trim();
+      const phone = document.getElementById("consultPhone").value.trim();
+      const agree = document.getElementById("consultAgree").checked;
+
+      if (!name) {
+        showToast("성함을 입력해 주세요.");
+        document.getElementById("consultName").focus();
+        return;
+      }
+      if (!phone) {
+        showToast("연락처를 입력해 주세요.");
+        document.getElementById("consultPhone").focus();
+        return;
+      }
+      if (!agree) {
+        showToast("개인정보 수집 및 이용 동의에 체크해 주세요.");
+        document.getElementById("consultAgree").focus();
+        return;
+      }
+
+      consultForm.reset();
+      showToast(
+        `${name}님의 상담 요청이 접수 화면에 반영되었습니다. 실제 문자·이메일 수신은 서버/폼 서비스 연동 후 이용하실 수 있습니다.`
+      );
+    });
+  }
+
+  // 7. Reveal animations on scroll (also reveals elements already passed on anchor jump)
+  const revealItems = document.querySelectorAll(".reveal");
+  function revealPassedElements() {
+    revealItems.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add("visible");
+      }
+    });
+  }
+  if ("IntersectionObserver" in window && revealItems.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px 80px 0px" }
+    );
+    revealItems.forEach((el) => observer.observe(el));
+    revealPassedElements();
+    window.addEventListener("scroll", revealPassedElements, { passive: true });
+  } else {
+    revealItems.forEach((el) => el.classList.add("visible"));
+  }
+
+  // 8. Toast helper
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3800);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Initialize
+  applySiteConfig();
+  renderOfficeGallery();
+  renderListings("전체");
+})();
