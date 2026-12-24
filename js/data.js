@@ -16,11 +16,12 @@ window.SITE_CONFIG = {
   fax: "031-355-1808",
   email: "weed72@naver.com",
   emailHref: "mailto:weed72@naver.com",
-  address: "경기도 화성시 남양읍 신남로 53, 1층 4호",
+  address: "경기도 화성시 만세구 남양읍 신남로 53, 1층 4호",
+  jibunAddress: "경기도 화성시 만세구 남양읍 남양리 963-6, 1층 4호",
   website: "www.내토지.com",
-  hours: "평일 09:30 ~ 18:30 / 토요일·휴일 예약 상담 가능",
-  // 중개사무소 등록번호는 명함에 표기되어 있지 않아 확인 후 입력해 주세요.
-  registrationNumber: "등록번호 입력 필요",
+  hours: "오전 10:00 ~ 오후 6:00 마감",
+  businessNumber: "673-22-01338",
+  registrationNumber: "41590-2022-00106",
   naverMapUrl: "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%82%A8%EC%96%91%EC%9D%8D%20%EC%8B%A0%EB%82%A8%EB%A1%9C%2053",
   kakaoMapUrl: "https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%82%A8%EC%96%91%EC%9D%8D%20%EC%8B%A0%EB%82%A8%EB%A1%9C%2053",
 };
@@ -38,7 +39,7 @@ window.OFFICE_PHOTOS = [
   {
     src: "images/office-sign.jpg",
     title: "내토지 공인중개사 사무소 정면",
-    desc: "화성시 남양읍 신남로 53 · 031-355-1125",
+    desc: "화성시 만세구 남양읍 신남로 53 · 031-355-1125",
     orientation: "landscape",
   },
   {
@@ -62,10 +63,43 @@ window.OFFICE_PHOTOS = [
 ];
 
 /**
- * 샘플 추천 매물 (실제 매물 정보로 교체하여 사용하세요)
+ * 추천 매물 (실매물 우선 노출 + 구성 확인용 샘플 매물)
  * category 값: "공장·창고" | "토지" | "전원·대지"
  */
 window.SAMPLE_LISTINGS = [
+  {
+    id: "mado-494-5",
+    isReal: true,
+    badgeLabel: "실매물 · 신축급",
+    category: "공장·창고",
+    typeLabel: "공장 임대 · 매매",
+    title: "마도IC 인근 2025년 신축급 공장 (전력 290kW · 기숙사·식당 완비)",
+    location: "화성시 만세구 마도면 쌍송리 494-5",
+    price: "임대 1억 / 700만 · 매매 25억",
+    area: "토지 512.43평 / 연면적 266.98평",
+    zoning: "계획관리(산업관리)",
+    road: "6m 이상 (대형차 가능)",
+    direction: "마도IC 인근",
+    specLabels: ["토지/연면적", "용도지역", "도로 조건", "인근 IC"],
+    image: "images/mado-494-5-exterior.jpg",
+    photos: [
+      { src: "images/mado-494-5-exterior.jpg", label: "외부 전경 · 대형 마당" },
+      { src: "images/mado-494-5-factory1.jpg", label: "1층 공장 내부 (층고 6m)" },
+      { src: "images/mado-494-5-office.jpg", label: "2층 사무실 · 회의실" },
+      { src: "images/mado-494-5-factory2.jpg", label: "보조 작업동 · 가설 60평" },
+    ],
+    extraSpecs: [
+      ["지목 / 주용도", "공장용지 / 공장 (총 3층)"],
+      ["건축면적 / 가설", "137.39평 / 가설 60평 별도"],
+      ["전기 / 호이스트", "290 kW / 없음"],
+      ["층고 / 출입문", "6m / 높이 4.5m × 넓이 4.5m"],
+      ["층별 구성", "1층 공장 137평 · 2층 사무실 33.5평 · 식당 31.6평 · 3층 기숙사 65평"],
+      ["사용승인일", "2025-09-05 (신축급)"],
+    ],
+    adUrl: "ad-mado-494-5.html",
+    summary:
+      "2025년 9월 승인된 신축급 공장입니다. 6m 이상 도로에 접해 대형차량 진출입이 원활하며, 290kW 대용량 전력과 6m 층고, 4.5m×4.5m 대형 출입문을 갖췄습니다. 2층 사무실(33.5평)·식당(31.6평)과 3층 기숙사(65평), 가설건축물(60평)까지 완비되어 즉시 가동에 유리합니다.",
+  },
   {
     id: "sample-1",
     category: "토지",

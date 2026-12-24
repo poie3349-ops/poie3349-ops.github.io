@@ -1625,3 +1625,91 @@ textarea.form-control {
     padding: 22px 20px 26px;
   }
 }
+
+/* Real Listing & Business Hours Enhancements */
+.badge-real {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(180, 138, 78, 0.35);
+}
+
+.listing-card-real {
+  border-color: var(--accent-light);
+  box-shadow: 0 8px 24px rgba(30, 58, 47, 0.08);
+}
+
+.sample-notice {
+  flex-wrap: wrap;
+}
+
+.notice-action {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.notice-action:hover {
+  color: var(--accent);
+}
+
+.hours-highlight {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.modal-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.modal-thumb-btn {
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.modal-thumb-btn.active,
+.modal-thumb-btn:hover {
+  border-color: var(--primary);
+}
+
+.modal-thumb-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.modal-thumb-btn span {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  padding: 4px 4px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-spec-wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .notice-action {
+    margin-left: 0;
+  }
+
+  .modal-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

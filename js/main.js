@@ -183,14 +183,19 @@
     }
 
     listingsGrid.innerHTML = items
-      .map(
-        (item) => `
-      <article class="listing-card" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.title)} 상세 보기">
+      .map((item) => {
+        const labels = item.specLabels || ["면적", "용도", "도로", "방향"];
+        const badgeHtml = item.isReal
+          ? `<span class="badge badge-real">${escapeHtml(item.badgeLabel || "실매물")}</span>`
+          : `<span class="badge badge-sample">샘플</span>`;
+        const footerText = item.isReal ? "상세 정보 · 전단지 보기" : "상세 정보 보기";
+        return `
+      <article class="listing-card${item.isReal ? " listing-card-real" : ""}" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.title)} 상세 보기">
         <div class="listing-thumb">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
           <div class="listing-badges">
             <span class="badge badge-primary">${escapeHtml(item.category)}</span>
-            <span class="badge badge-sample">샘플</span>
+            ${badgeHtml}
           </div>
         </div>
         <div class="listing-body">
@@ -198,19 +203,19 @@
           <h3 class="listing-title">${escapeHtml(item.title)}</h3>
           <div class="listing-price">${escapeHtml(item.price)}</div>
           <div class="listing-specs">
-            <div>면적<strong>${escapeHtml(item.area)}</strong></div>
-            <div>용도<strong>${escapeHtml(item.zoning)}</strong></div>
-            <div>도로<strong>${escapeHtml(item.road)}</strong></div>
-            <div>방향<strong>${escapeHtml(item.direction)}</strong></div>
+            <div>${escapeHtml(labels[0])}<strong>${escapeHtml(item.area)}</strong></div>
+            <div>${escapeHtml(labels[1])}<strong>${escapeHtml(item.zoning)}</strong></div>
+            <div>${escapeHtml(labels[2])}<strong>${escapeHtml(item.road)}</strong></div>
+            <div>${escapeHtml(labels[3])}<strong>${escapeHtml(item.direction)}</strong></div>
           </div>
           <div class="listing-footer">
-            <span>상세 정보 보기</span>
+            <span>${footerText}</span>
             <span aria-hidden="true">→</span>
           </div>
         </div>
       </article>
-    `
-      )
+    `;
+      })
       .join("");
 
     listingsGrid.querySelectorAll(".listing-card").forEach((card) => {
@@ -244,17 +249,76 @@
     if (!item || !modalBackdrop) return;
     activeListing = item;
 
-    document.getElementById("modalImg").src = item.image;
-    document.getElementById("modalImg").alt = item.title;
+    const modalImg = document.getElementById("modalImg");
+    modalImg.src = item.image;
+    modalImg.alt = item.title;
     document.getElementById("modalCategory").textContent = item.category;
+
+    const statusBadge = document.getElementById("modalStatusBadge");
+    if (statusBadge) {
+      statusBadge.textContent = item.isReal ? item.badgeLabel || "실매물" : "샘플 매물";
+      statusBadge.className = item.isReal ? "badge badge-real" : "badge badge-sample";
+    }
+
     document.getElementById("modalTitle").textContent = item.title;
     document.getElementById("modalPrice").textContent = item.price;
-    document.getElementById("modalLocation").textContent = item.location;
-    document.getElementById("modalType").textContent = item.typeLabel;
-    document.getElementById("modalArea").textContent = item.area;
-    document.getElementById("modalZoning").textContent = item.zoning;
-    document.getElementById("modalRoad").textContent = item.road;
-    document.getElementById("modalDirection").textContent = item.direction;
+
+    const specsWrap = document.getElementById("modalSpecs");
+    if (specsWrap) {
+      const baseSpecs = [
+        ["소재지", item.location],
+        ["매물 유형", item.typeLabel],
+        ["면적", item.area],
+        ["용도지역", item.zoning],
+        ["도로 조건", item.road],
+        [item.isReal ? "인근 IC" : "방향", item.direction],
+      ];
+      const allSpecs = item.extraSpecs ? baseSpecs.concat(item.extraSpecs) : baseSpecs;
+      specsWrap.innerHTML = allSpecs
+        .map(
+          ([k, v]) =>
+            `<div${k === "층별 구성" ? ' class="modal-spec-wide"' : ""}><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`
+        )
+        .join("");
+    }
+
+    const thumbsWrap = document.getElementById("modalThumbs");
+    if (thumbsWrap) {
+      if (item.photos && item.photos.length > 1) {
+        thumbsWrap.hidden = false;
+        thumbsWrap.innerHTML = item.photos
+          .map(
+            (p, idx) => `
+          <button type="button" class="modal-thumb-btn${idx === 0 ? " active" : ""}" data-src="${escapeHtml(p.src)}" data-label="${escapeHtml(p.label)}" aria-label="${escapeHtml(p.label)}">
+            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.label)}" />
+            <span>${escapeHtml(p.label)}</span>
+          </button>`
+          )
+          .join("");
+        thumbsWrap.querySelectorAll(".modal-thumb-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalImg.src = btn.getAttribute("data-src");
+            modalImg.alt = btn.getAttribute("data-label");
+            thumbsWrap.querySelectorAll(".modal-thumb-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+      } else {
+        thumbsWrap.hidden = true;
+        thumbsWrap.innerHTML = "";
+      }
+    }
+
+    const adLink = document.getElementById("modalAdLink");
+    if (adLink) {
+      if (item.adUrl) {
+        adLink.hidden = false;
+        adLink.setAttribute("href", item.adUrl);
+      } else {
+        adLink.hidden = true;
+      }
+    }
+
     document.getElementById("modalDesc").textContent = item.summary;
 
     modalBackdrop.classList.add("open");
