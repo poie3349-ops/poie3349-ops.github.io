@@ -357,14 +357,21 @@
     setTimeout(() => document.getElementById("consultName")?.focus(), 450);
   });
 
-  // 6. Consultation form handling
+  // 6. Consultation form handling (FormSubmit -> Gmail)
   const consultForm = document.getElementById("consultForm");
   if (consultForm) {
-    consultForm.addEventListener("submit", (e) => {
+    consultForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("consultName").value.trim();
       const phone = document.getElementById("consultPhone").value.trim();
+      const type = document.getElementById("consultType")?.value || "일반 상담";
+      const target = document.getElementById("consultTarget")?.value.trim() || "-";
+      const message = document.getElementById("consultMessage")?.value.trim() || "-";
       const agree = document.getElementById("consultAgree").checked;
+      const honey = consultForm.querySelector('input[name="_honey"]')?.value || "";
+      const submitBtn = document.getElementById("consultSubmitBtn");
+
+      if (honey) return; // Spam bot ignored
 
       if (!name) {
         showToast("성함을 입력해 주세요.");
@@ -382,10 +389,53 @@
         return;
       }
 
-      consultForm.reset();
-      showToast(
-        `${name}님의 상담 요청이 접수 화면에 반영되었습니다. 실제 문자·이메일 수신은 서버/폼 서비스 연동 후 이용하실 수 있습니다.`
-      );
+      const recipient = config.consultEmail || config.email || "poie3349@gmail.com";
+      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+      const originalBtnText = submitBtn ? submitBtn.textContent : "상담 요청 보내기";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "전송 중...";
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `[내토지 상담 문의] ${name}님 (${type})`,
+            _template: "table",
+            _captcha: "false",
+            성함: name,
+            연락처: phone,
+            "상담 유형": type,
+            "관심 지역·매물": target,
+            "문의 내용": message,
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "전송 실패");
+        }
+
+        consultForm.reset();
+        showToast(
+          `${name}님의 상담 문의가 성공적으로 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.`
+        );
+      } catch (err) {
+        showToast(
+          "일시적으로 메일 전송에 실패했습니다. 010-4495-8008 / 031-355-1125로 바로 연락해 주세요."
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
 

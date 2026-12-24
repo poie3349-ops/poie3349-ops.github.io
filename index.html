@@ -35,7 +35,7 @@
     "image": "https://www.xn--220b088b1rf.com/images/office-building.jpg",
     "telephone": "+82-31-355-1125",
     "faxNumber": "+82-31-355-1808",
-    "email": "weed72@naver.com",
+    "email": "poie3349@gmail.com",
     "founder": {
       "@type": "Person",
       "name": "이종미",
@@ -466,7 +466,7 @@
               </li>
               <li>
                 <span class="info-label">이메일</span>
-                <span class="info-value"><a id="emailLink" href="mailto:weed72@naver.com" data-config="email">weed72@naver.com</a></span>
+                <span class="info-value"><a id="emailLink" href="mailto:poie3349@gmail.com" data-config="email">poie3349@gmail.com</a></span>
               </li>
               <li>
                 <span class="info-label">영업시간</span>
@@ -511,22 +511,26 @@
             <h3>상담 예약 신청</h3>
             <p>간단한 내용을 남겨 주시면 확인 후 신속히 연락드리겠습니다.</p>
 
-            <form id="consultForm" novalidate>
+            <form id="consultForm" action="https://formsubmit.co/poie3349@gmail.com" method="POST" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />
+              <input type="hidden" name="_subject" value="[내토지 홈페이지] 새 상담 문의가 접수되었습니다" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
               <div class="form-grid">
                 <div class="form-group">
                   <label for="consultName">성함<span class="req">*</span></label>
-                  <input id="consultName" type="text" class="form-control" placeholder="예: 홍길동" required />
+                  <input id="consultName" name="성함" type="text" class="form-control" placeholder="예: 홍길동" required />
                 </div>
                 <div class="form-group">
                   <label for="consultPhone">연락처<span class="req">*</span></label>
-                  <input id="consultPhone" type="tel" class="form-control" placeholder="예: 010-0000-0000" required />
+                  <input id="consultPhone" name="연락처" type="tel" class="form-control" placeholder="예: 010-0000-0000" required />
                 </div>
               </div>
 
               <div class="form-grid">
                 <div class="form-group">
                   <label for="consultType">상담 유형</label>
-                  <select id="consultType" class="form-control">
+                  <select id="consultType" name="상담 유형" class="form-control">
                     <option value="매수·임차 상담">매수 · 임차 상담</option>
                     <option value="매도·임대 의뢰">매도 · 임대 의뢰</option>
                     <option value="매물 문의">추천 매물 문의</option>
@@ -535,7 +539,7 @@
                 </div>
                 <div class="form-group">
                   <label for="consultTarget">관심 지역 / 매물</label>
-                  <input id="consultTarget" type="text" class="form-control" placeholder="예: 남양읍 공장 / 토지" />
+                  <input id="consultTarget" name="관심 지역·매물" type="text" class="form-control" placeholder="예: 남양읍 공장 / 토지" />
                 </div>
               </div>
 
@@ -543,6 +547,7 @@
                 <label for="consultMessage">문의 내용</label>
                 <textarea
                   id="consultMessage"
+                  name="문의 내용"
                   class="form-control"
                   placeholder="희망 면적, 예산, 용도 또는 방문 희망 시간을 편하게 적어 주세요."
                 ></textarea>
@@ -553,7 +558,7 @@
                 <span>상담 응대를 위한 개인정보(성함, 연락처, 문의 내용) 수집 및 이용에 동의합니다.</span>
               </label>
 
-              <button type="submit" class="btn btn-primary btn-block">상담 요청 보내기</button>
+              <button type="submit" id="consultSubmitBtn" class="btn btn-primary btn-block">상담 요청 보내기</button>
               <p class="form-note">※ 급한 문의는 010-4495-8008 / 031-355-1125로 바로 연락 주세요.</p>
             </form>
           </div>
@@ -611,7 +616,7 @@
           &nbsp;|&nbsp;
           <strong>FAX</strong> <span data-config="fax">031-355-1808</span>
           &nbsp;|&nbsp;
-          <strong>MAIL</strong> <span data-config="email">weed72@naver.com</span>
+          <strong>MAIL</strong> <span data-config="email">poie3349@gmail.com</span>
           &nbsp;|&nbsp;
           <strong>홈페이지</strong> <span data-config="website">www.내토지.com</span>
         </div>
