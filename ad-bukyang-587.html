@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>광고물 · 전단지 | 화성 남양읍 북양리 주기장 매매 (317평) — 내토지 공인중개사</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="내토지 공인중개사 사무소" />
+  <meta property="og:title" content="[실매물] 남양읍 북양리 주기장 매매 (대 317평 · 근생 30평 포함)" />
+  <meta property="og:description" content="매매 9억 5,000만원 | 계획관리(대) · 6m 도로 대형차 가능 · 북양산단·화성IC 인근 | 내토지 010-4495-8008" />
+  <meta property="og:url" content="https://www.xn--220b088b1rf.com/ad-bukyang-587.html" />
+  <meta property="og:image" content="https://www.xn--220b088b1rf.com/images/bukyang-587-aerial.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -353,6 +361,7 @@
       </div>
     </div>
     <div class="toolbar-actions">
+      <button type="button" class="tbtn" id="copyLinkBtn">링크 복사</button>
       <button type="button" class="tbtn" id="copyAdTextBtn">홍보 문구 복사</button>
       <button type="button" class="tbtn tbtn-primary" id="printBtn">인쇄 / PDF 저장</button>
       <a href="index.html#listings" class="tbtn">홈페이지로</a>
@@ -707,6 +716,21 @@
         document.execCommand("copy");
         showToast("홍보 문구가 클립보드에 복사되었습니다.");
       }
+
+      document.getElementById("copyLinkBtn")?.addEventListener("click", () => {
+        const shareUrl = "https://www.xn--220b088b1rf.com/ad-bukyang-587.html";
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(shareUrl).then(() => showToast("카톡 공유용 링크가 복사되었습니다."));
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = shareUrl;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+          showToast("카톡 공유용 링크가 복사되었습니다.");
+        }
+      });
 
       document.getElementById("copyAdTextBtn")?.addEventListener("click", copyAdText);
       document.getElementById("copyBoxBtn")?.addEventListener("click", copyAdText);
