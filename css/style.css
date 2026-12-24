@@ -1599,7 +1599,19 @@ textarea.form-control {
   }
 
   .hero-content {
-    padding: 56px 0;
+    padding: 40px 0 44px;
+  }
+
+  .hero-badge {
+    margin-bottom: 18px;
+  }
+
+  .hero-desc {
+    margin-bottom: 26px;
+  }
+
+  .hero-actions {
+    margin-bottom: 28px;
   }
 
   .trust-grid,
