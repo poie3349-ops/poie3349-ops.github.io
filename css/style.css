@@ -1685,6 +1685,10 @@ textarea.form-control {
   white-space: nowrap;
 }
 
+.notice-action + .notice-action {
+  margin-left: 12px;
+}
+
 .notice-action:hover {
   color: var(--accent);
 }
