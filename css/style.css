@@ -1658,6 +1658,11 @@ textarea.form-control {
   .modal-body {
     padding: 22px 20px 26px;
   }
+
+  /* Hide office gallery section on mobile; managed separately via office-gallery.html */
+  #officeGallery {
+    display: none !important;
+  }
 }
 
 /* Real Listing & Business Hours Enhancements */
