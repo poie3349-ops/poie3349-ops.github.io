@@ -392,6 +392,18 @@
       const formToken = config.formSubmitEndpoint || "365ec4e0bcdfb5b3b74e025f907abff7";
       const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(formToken)}`;
       const originalBtnText = submitBtn ? submitBtn.textContent : "상담 요청 보내기";
+      const kstTime =
+        new Intl.DateTimeFormat("ko-KR", {
+          timeZone: "Asia/Seoul",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date()) + " (한국시간 KST)";
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -406,9 +418,10 @@
             Accept: "application/json",
           },
           body: JSON.stringify({
-            _subject: `[내토지 상담 문의] ${name}님 (${type})`,
+            _subject: `[내토지 상담 문의] ${name}님 (${type}) - ${kstTime}`,
             _template: "table",
             _captcha: "false",
+            "접수 시각 (한국시간)": kstTime,
             성함: name,
             연락처: phone,
             "상담 유형": type,
