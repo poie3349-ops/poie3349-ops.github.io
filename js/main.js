@@ -389,8 +389,8 @@
         return;
       }
 
-      const recipient = config.consultEmail || config.email || "poie3349@gmail.com";
-      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+      const formToken = config.formSubmitEndpoint || "365ec4e0bcdfb5b3b74e025f907abff7";
+      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(formToken)}`;
       const originalBtnText = submitBtn ? submitBtn.textContent : "상담 요청 보내기";
 
       if (submitBtn) {

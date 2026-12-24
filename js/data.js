@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   fax: "031-355-1808",
   email: "weed72@naver.com",
   emailHref: "mailto:weed72@naver.com",
-  consultEmail: "poie3349@gmail.com",
+  formSubmitEndpoint: "365ec4e0bcdfb5b3b74e025f907abff7",
   address: "경기도 화성시 만세구 남양읍 신남로 53, 1층 4호",
   jibunAddress: "경기도 화성시 만세구 남양읍 남양리 963-6, 1층 4호",
   website: "www.내토지.com",
