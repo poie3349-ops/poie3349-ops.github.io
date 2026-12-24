@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# 실제 GitHub Pages 주소나 www.내토지.com 연결 후 주소를 맞춰 주세요.
-Sitemap: https://www.xn--220b088b1rf.com/sitemap.xml
+# www.내토지.com (www.xn--220b088b1rf.com) 연결 시 아래 주소를 변경하세요.
+Sitemap: https://poie3349-ops.github.io/sitemap.xml
