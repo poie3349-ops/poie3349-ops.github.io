@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   shortName: "내토지",
   representative: "이종미",
   representativeTitle: "대표 공인중개사 이종미",
-  specialty: "공장 · 토지 · 전원주택 · 상가",
+  specialty: "공장 매매·임대 · 공장용지 · 토지",
   // 명함 기준 실제 연락처 및 주소
   mobile: "010-4495-8008",
   mobileHref: "tel:010-4495-8008",

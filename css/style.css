@@ -445,9 +445,9 @@ textarea {
 .hero-title {
   margin: 0 0 20px;
   font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 4.6vw, 3.5rem);
+  font-size: clamp(1.95rem, 4.4vw, 3.35rem);
   font-weight: 600;
-  line-height: 1.24;
+  line-height: 1.28;
   letter-spacing: -0.025em;
   color: #ffffff;
 }
@@ -1583,6 +1583,19 @@ textarea.form-control {
 
   .hero {
     min-height: 580px;
+  }
+
+  .hero-bg {
+    object-position: 72% center;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(19, 36, 29, 0.86) 0%,
+      rgba(19, 36, 29, 0.72) 55%,
+      rgba(19, 36, 29, 0.84) 100%
+    );
   }
 
   .hero-content {
