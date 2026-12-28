@@ -169,16 +169,47 @@
   const listingsGrid = document.getElementById("listingsGrid");
   const filterButtons = document.querySelectorAll(".filter-btn");
 
+  function matchesFilter(item, filter) {
+    if (filter === "전체") return true;
+    if (Array.isArray(item.subCategories) && item.subCategories.includes(filter)) {
+      return true;
+    }
+    return item.category === filter;
+  }
+
+  function updateFilterCounts() {
+    filterButtons.forEach((btn) => {
+      const f = btn.getAttribute("data-filter") || "전체";
+      const count = listings.filter((item) => matchesFilter(item, f)).length;
+      btn.textContent = `${f} (${count})`;
+    });
+  }
+
+  function setActiveFilter(filter) {
+    filterButtons.forEach((b) => {
+      b.classList.toggle("active", (b.getAttribute("data-filter") || "전체") === filter);
+    });
+    renderListings(filter);
+  }
+
   function renderListings(category = "전체") {
     if (!listingsGrid) return;
-    const items =
-      category === "전체"
-        ? listings
-        : listings.filter((item) => item.category === category);
+    const items = listings.filter((item) => matchesFilter(item, category));
 
     if (items.length === 0) {
-      listingsGrid.innerHTML =
-        '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 40px 0;">해당 조건의 등록된 매물이 없습니다.</p>';
+      listingsGrid.innerHTML = `
+        <div class="empty-listings">
+          <p>현재 홈페이지에 공개된 <strong>「${escapeHtml(category)}」</strong> 매물이 없습니다.<br />
+          비공개·신규 매물 안내는 유선 또는 상담 문의를 이용해 주세요.</p>
+          <div class="empty-listings-actions">
+            <button type="button" class="btn btn-outline" id="resetFilterBtn">전체 매물 보기</button>
+            <a href="#contact" class="btn btn-primary">상담 문의하기</a>
+          </div>
+        </div>
+      `;
+      document.getElementById("resetFilterBtn")?.addEventListener("click", () => {
+        setActiveFilter("전체");
+      });
       return;
     }
 
@@ -232,9 +263,18 @@
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderListings(btn.getAttribute("data-filter") || "전체");
+      setActiveFilter(btn.getAttribute("data-filter") || "전체");
+    });
+  });
+
+  document.querySelectorAll("[data-filter-jump]").forEach((tagBtn) => {
+    tagBtn.addEventListener("click", () => {
+      const targetFilter = tagBtn.getAttribute("data-filter-jump") || "전체";
+      setActiveFilter(targetFilter);
+      const section = document.getElementById("listings");
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   });
 
@@ -506,5 +546,6 @@
   // Initialize
   applySiteConfig();
   renderOfficeGallery();
+  updateFilterCounts();
   renderListings("전체");
 })();
