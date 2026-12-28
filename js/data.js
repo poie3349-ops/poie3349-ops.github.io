@@ -70,7 +70,7 @@ window.OFFICE_PHOTOS = [
 window.SAMPLE_LISTINGS = [
   {
     id: "mado-494-5",
-    listingNo: "공매-01",
+    listingNo: "공매-01 · 공임-04",
     isReal: true,
     badgeLabel: "실매물 · 신축급",
     category: "공장·창고",
@@ -404,7 +404,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "mado-cheongwon-587",
-    listingNo: "공매-06",
+    listingNo: "공매-06 · 공임-05",
     isReal: true,
     badgeLabel: "가격인하 · 매매/임대",
     category: "공장·창고",
