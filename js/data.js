@@ -70,6 +70,7 @@ window.OFFICE_PHOTOS = [
 window.SAMPLE_LISTINGS = [
   {
     id: "mado-494-5",
+    listingNo: "공매-01",
     isReal: true,
     badgeLabel: "실매물 · 신축급",
     category: "공장·창고",
@@ -105,6 +106,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "namyang-1322-1",
+    listingNo: "공임-01",
     isReal: true,
     badgeLabel: "실매물 · 신축급",
     category: "공장·창고",
@@ -140,6 +142,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "bukyang-587",
+    listingNo: "토지-01",
     isReal: true,
     badgeLabel: "실매물 · 주기장",
     category: "토지",
@@ -169,6 +172,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "namyang-shinnam-land",
+    listingNo: "토지-02",
     isReal: true,
     badgeLabel: "실매물 · 토지매매",
     category: "토지",
@@ -196,6 +200,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "jangan-sagok",
+    listingNo: "공매-02",
     isReal: true,
     badgeLabel: "급매 · 실매물",
     category: "공장·창고",
@@ -228,6 +233,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "namyang-jangdeok",
+    listingNo: "공매-03",
     isReal: true,
     badgeLabel: "신축급 · 실매물",
     category: "공장·창고",
@@ -260,6 +266,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "namyang-jangdeok-254",
+    listingNo: "공매-04",
     isReal: true,
     badgeLabel: "신축급 · 공실",
     category: "공장·창고",
@@ -293,6 +300,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "mado-cheongwon",
+    listingNo: "공매-05",
     isReal: true,
     badgeLabel: "실매물 · 공실",
     category: "공장·창고",
@@ -331,6 +339,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "namyang-bukyang-rent",
+    listingNo: "공임-02",
     isReal: true,
     badgeLabel: "신축 · 실매물",
     category: "공장·창고",
@@ -365,6 +374,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "namyang-namyang-rent",
+    listingNo: "공임-03",
     isReal: true,
     badgeLabel: "실매물 · 임대",
     category: "공장·창고",
@@ -394,6 +404,7 @@ window.SAMPLE_LISTINGS = [
   },
   {
     id: "mado-cheongwon-587",
+    listingNo: "공매-06",
     isReal: true,
     badgeLabel: "가격인하 · 매매/임대",
     category: "공장·창고",

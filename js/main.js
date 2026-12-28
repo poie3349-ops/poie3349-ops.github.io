@@ -245,17 +245,21 @@
           ? `<span class="badge badge-real">${escapeHtml(item.badgeLabel || "실매물")}</span>`
           : `<span class="badge badge-sample">샘플</span>`;
         const footerText = item.isReal ? "상세 정보 · 전단지 보기" : "상세 정보 보기";
+        const noBadgeHtml = item.listingNo
+          ? `<span class="badge badge-no">No. ${escapeHtml(item.listingNo)}</span>`
+          : "";
         return `
-      <article class="listing-card${item.isReal ? " listing-card-real" : ""}" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.title)} 상세 보기">
+      <article class="listing-card${item.isReal ? " listing-card-real" : ""}" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="${item.listingNo ? `[${escapeHtml(item.listingNo)}] ` : ""}${escapeHtml(item.title)} 상세 보기">
         <div class="listing-thumb">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
           <div class="listing-badges">
+            ${noBadgeHtml}
             <span class="badge badge-primary">${escapeHtml(item.category)}</span>
             ${badgeHtml}
           </div>
         </div>
         <div class="listing-body">
-          <div class="listing-location">${escapeHtml(item.location)}</div>
+          <div class="listing-location">${item.listingNo ? `<span class="listing-no-inline">${escapeHtml(item.listingNo)}</span> ` : ""}${escapeHtml(item.location)}</div>
           <h3 class="listing-title">${escapeHtml(item.title)}</h3>
           <div class="listing-price">${escapeHtml(item.price)}</div>
           <div class="listing-specs">
@@ -325,19 +329,25 @@
       statusBadge.className = item.isReal ? "badge badge-real" : "badge badge-sample";
     }
 
-    document.getElementById("modalTitle").textContent = item.title;
+    document.getElementById("modalTitle").textContent = item.listingNo
+      ? `[${item.listingNo}] ${item.title}`
+      : item.title;
     document.getElementById("modalPrice").textContent = item.price;
 
     const specsWrap = document.getElementById("modalSpecs");
     if (specsWrap) {
-      const baseSpecs = [
+      const baseSpecs = [];
+      if (item.listingNo) {
+        baseSpecs.push(["매물번호", `No. ${item.listingNo} (전화 문의 시 말씀해 주세요)`]);
+      }
+      baseSpecs.push(
         ["소재지", item.location],
         ["매물 유형", item.typeLabel],
         ["면적", item.area],
         ["용도지역", item.zoning],
         ["도로 조건", item.road],
-        [item.isReal ? "인근 IC" : "방향", item.direction],
-      ];
+        [item.isReal ? "인근 IC" : "방향", item.direction]
+      );
       const allSpecs = item.extraSpecs ? baseSpecs.concat(item.extraSpecs) : baseSpecs;
       if (item.ordinanceNote) {
         allSpecs.push(["조례 · 용도변경", item.ordinanceNote]);
@@ -415,10 +425,13 @@
     const typeField = document.getElementById("consultType");
     const targetField = document.getElementById("consultTarget");
     const msgField = document.getElementById("consultMessage");
+    const labeledTitle = activeListing.listingNo
+      ? `[${activeListing.listingNo}] ${activeListing.title}`
+      : activeListing.title;
     if (typeField) typeField.value = "매물 문의";
-    if (targetField) targetField.value = activeListing.title;
+    if (targetField) targetField.value = labeledTitle;
     if (msgField && !msgField.value.trim()) {
-      msgField.value = `"${activeListing.title}" 매물의 상세 조건과 현장 답사 가능 일정을 문의드립니다.`;
+      msgField.value = `"${labeledTitle}" 매물의 상세 조건과 현장 답사 가능 일정을 문의드립니다.`;
     }
     closeListingModal();
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
