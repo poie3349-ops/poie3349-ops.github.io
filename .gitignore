@@ -2,3 +2,7 @@
 Thumbs.db
 desktop.ini
 *.log
+
+# Local Antigravity rules/skills (keep out of public GitHub Pages)
+GEMINI.md
+.agents/
