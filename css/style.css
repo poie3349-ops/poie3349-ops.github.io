@@ -972,6 +972,17 @@ textarea {
   gap: 10px;
 }
 
+.filter-hint {
+  margin: -12px 0 22px;
+  padding: 10px 16px;
+  background: var(--primary-soft);
+  border: 1px solid rgba(30, 58, 47, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--primary);
+  line-height: 1.55;
+}
+
 .sample-notice {
   display: flex;
   align-items: center;

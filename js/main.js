@@ -192,8 +192,33 @@
     renderListings(filter);
   }
 
+  const FILTER_HINTS = {
+    "창고매매":
+      "화성시 도시계획 조례상 계획관리지역 등 창고시설 용도변경 검토가 가능한 매물을 함께 표시합니다. (농림지역 매물 제외 · 최종 허가 여부는 개별 업종·도로 조건에 따라 화성시청·토지이음 확인 필수)",
+    "창고임대":
+      "화성시 도시계획 조례상 계획관리지역 등 창고시설 용도변경 검토가 가능한 매물을 함께 표시합니다. (최종 허가 여부는 개별 업종·도로 조건에 따라 화성시청·토지이음 확인 필수)",
+    "공장부지":
+      "공장부지 검토 대상 토지입니다. 계획관리지역은 조례·도로 기준 충족 시 신축 검토가 가능하며, 생산관리지역은 별표18상 원칙적 제한 대상이므로 계약 전 화성시청·성장관리계획 지침 확인이 필수입니다.",
+    "창고부지":
+      "창고부지 검토 대상 토지입니다. 계획관리지역은 조례·도로 기준 충족 시 신축 검토가 가능하며, 생산관리지역은 일반 창고 원칙적 제한 대상이므로 계약 전 화성시청·성장관리계획 지침 확인이 필수입니다.",
+  };
+
+  function updateFilterHint(filter) {
+    const hintEl = document.getElementById("filterHint");
+    if (!hintEl) return;
+    const msg = FILTER_HINTS[filter];
+    if (msg) {
+      hintEl.textContent = `※ ${msg}`;
+      hintEl.hidden = false;
+    } else {
+      hintEl.textContent = "";
+      hintEl.hidden = true;
+    }
+  }
+
   function renderListings(category = "전체") {
     if (!listingsGrid) return;
+    updateFilterHint(category);
     const items = listings.filter((item) => matchesFilter(item, category));
 
     if (items.length === 0) {
@@ -314,6 +339,9 @@
         [item.isReal ? "인근 IC" : "방향", item.direction],
       ];
       const allSpecs = item.extraSpecs ? baseSpecs.concat(item.extraSpecs) : baseSpecs;
+      if (item.ordinanceNote) {
+        allSpecs.push(["조례 · 용도변경", item.ordinanceNote]);
+      }
       specsWrap.innerHTML = allSpecs
         .map(
           ([k, v]) =>
